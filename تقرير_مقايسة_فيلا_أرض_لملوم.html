@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقرير مقايسة فيلا أرض لملوم</title>
+<style>
+  :root {
+    --brand: #8b0101;
+    --brand-dark: #5e0000;
+    --brand-light: #fdecec;
+  }
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: #f3f4f6;
+    color: #1f2937;
+    padding: 24px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+    color: #fff;
+    border-radius: 14px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 16px rgba(139,1,1,0.25);
+  }
+  header h1 { font-size: 26px; margin-bottom: 8px; }
+  header p { opacity: 0.9; font-size: 14px; }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-inline-start: 6px solid #ccc;
+  }
+  .card .label { font-size: 13px; color: #6b7280; margin-bottom: 6px; font-weight: 600; }
+  .card .value { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .card .sub { font-size: 12px; color: #9ca3af; }
+  .card.total { border-inline-start-color: var(--brand); }
+  .card.total .value { color: var(--brand); }
+  .card.progress { border-inline-start-color: #d97706; }
+  .card.progress .value { color: #d97706; }
+  .card.done { border-inline-start-color: #16a34a; }
+  .card.done .value { color: #16a34a; }
+  .card.hold { border-inline-start-color: #4b5563; }
+  .card.hold .value { color: #4b5563; }
+
+  .bar-section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .bar-section h2 { font-size: 17px; margin-bottom: 18px; color: var(--brand-dark); }
+  .bar-row { margin-bottom: 16px; }
+  .bar-row .bar-label {
+    display: flex; justify-content: space-between; font-size: 13.5px;
+    margin-bottom: 6px; font-weight: 600;
+  }
+  .bar-track { background:#eef0f3; border-radius: 8px; height: 20px; overflow:hidden; }
+  .bar-fill { height: 100%; border-radius: 8px; }
+  .bar-fill.progress { background: linear-gradient(90deg,#f59e0b,#d97706); }
+  .bar-fill.done { background: linear-gradient(90deg,#22c55e,#16a34a); }
+  .bar-fill.hold { background: linear-gradient(90deg, var(--brand), var(--brand-dark)); }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 13.5px;
+  }
+  thead tr { background: var(--brand-dark); color: #fff; }
+  th, td { padding: 12px; text-align: right; vertical-align: top; }
+  th { font-weight: 600; font-size: 13px; white-space: nowrap; }
+  tbody tr { border-bottom: 1px solid #eef0f3; }
+  tbody tr:hover { background: var(--brand-light); }
+  td.num { text-align: center; color: #6b7280; width: 36px; }
+  td.total-col { font-weight: 700; color: var(--brand-dark); white-space: nowrap; }
+  td.desc { min-width: 340px; max-width: 520px; line-height: 1.6; color: #374151; }
+  td.unit-col, td.qty-col, td.price-col { white-space: nowrap; }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge.progress { background: #fef3c7; color: #92400e; }
+  .badge.done { background: #dcfce7; color: #166534; }
+  .badge.hold { background: var(--brand-light); color: var(--brand-dark); }
+
+  tfoot td {
+    background: var(--brand-dark);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14.5px;
+  }
+
+  footer {
+    text-align:center;
+    color:#9ca3af;
+    font-size: 12px;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 12px; }
+    header { padding: 22px; }
+    td.desc { min-width: 220px; max-width: 260px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>تقرير مقايسة فيلا — أرض لملوم</h1>
+    <p>ملخص إجمالي التكاليف حسب الحالة التنفيذية لكل بند من بنود المقايسة</p>
+  </header>
+
+  <div class="cards">
+    <div class="card total">
+      <div class="label">إجمالي تكلفة كل الحالات التنفيذية</div>
+      <div class="value" id="grand-total">0</div>
+      <div class="sub">دينار ليبي — 23 بند</div>
+    </div>
+    <div class="card progress">
+      <div class="label">جاري العمل</div>
+      <div class="value" id="v-progress">0</div>
+      <div class="sub" id="c-progress">0 بند</div>
+    </div>
+    <div class="card done">
+      <div class="label">تم الانتهاء</div>
+      <div class="value" id="v-done">0</div>
+      <div class="sub" id="c-done">0 بند</div>
+    </div>
+    <div class="card hold">
+      <div class="label">متوقف على تعليمات</div>
+      <div class="value" id="v-hold">0</div>
+      <div class="sub" id="c-hold">0 بند</div>
+    </div>
+  </div>
+
+  <div class="bar-section">
+    <h2>توزيع القيم المالية حسب الحالة</h2>
+    <div class="bar-row">
+      <div class="bar-label"><span>جاري العمل</span><span id="lbl-progress">0 (0%)</span></div>
+      <div class="bar-track"><div class="bar-fill progress" id="bar-progress" style="width:0%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span>تم الانتهاء</span><span id="lbl-done">0 (0%)</span></div>
+      <div class="bar-track"><div class="bar-fill done" id="bar-done" style="width:0%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span>في انتظار تعليمات بدء العمل</span><span id="lbl-hold">0 (0%)</span></div>
+      <div class="bar-track"><div class="bar-fill hold" id="bar-hold" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>توصيف البند</th>
+          <th>الوحدة</th>
+          <th>الكمية</th>
+          <th>سعر الوحدة</th>
+          <th>الإجمالي</th>
+          <th>الحالة</th>
+        </tr>
+      </thead>
+      <tbody id="items-body"></tbody>
+      <tfoot>
+        <tr>
+          <td colspan="5">إجمالي أعمال المقايسة</td>
+          <td id="footer-total"></td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <footer>تقرير آلي مُنشأ من ملف مقايسة فيلا أرض لملوم</footer>
+</div>
+
+<script>
+const items = [{"num": 1, "desc": "توريد وعمل أسقف من الجبس بورد حسب المواصفات الفنية والمقاسات والرسومات والتصاميم المعتمدة وتعليمات المهندس المشرف.", "unit": "م2", "qty": 606.0, "unit_price": 70.0, "total": 42420.0, "status": "جاري العمل"}, {"num": 2, "desc": "توريد وتركيب جبس بورد اخضر انتي للبكتريا شامل زاوية الحماية استيل وكل مايلزم لنهو العمل حسب المواصفات الفنية والرسوما ت المعتمدة وتعليمات المهندس المشرف.", "unit": "م2", "qty": 60.0, "unit_price": 75.0, "total": 4500.0, "status": "جاري العمل"}, {"num": 3, "desc": "توريد وعمل الجبس بورد فرزة طولية لزوم ديكور حسب المواصفات الفنية والمقاسات والرسومات والتصاميم المعتمدة وتعليمات المهندس المشرف.", "unit": "م/ط", "qty": 950.0, "unit_price": 45.0, "total": 42750.0, "status": "جاري العمل"}, {"num": 4, "desc": "توريد وتركيب جبس بورد اخضر انتي للبكتريا فرزة طولية لزوم ديكور وكل مايلزم لنهو العمل حسب المواصفات الفنية والرسوما ت المعتمدة وتعليمات المهندس المشرف..", "unit": "م/ط", "qty": 220.0, "unit_price": 55.0, "total": 12100.0, "status": "جاري العمل"}, {"num": 5, "desc": "توريد وتركيب اسمنت بورد لزوم تجاليد وكل مايلزم لنهو العمل حسب المواصفات الفنية والرسوما ت المعتمدة وتعليمات المهندس المشرف.", "unit": "م2", "qty": 120.0, "unit_price": 165.0, "total": 19800.0, "status": "جاري العمل"}, {"num": 6, "desc": "توريد وتركيب اسمنت بورد لزوم فرزة طولية لزوم ديكور وكل مايلزم لنهو العمل حسب المواصفات الفنية والرسوما ت المعتمدة وتعليمات المهندس المشرف.", "unit": "م/ط", "qty": 380.0, "unit_price": 110.0, "total": 41800.0, "status": "جاري العمل"}, {"num": 7, "desc": "توريد وتركيب قواطع من الألواح الجبسية (جبس بورد) للحوائط الخارجية مقاوم للرطوبة حسب الرسومات والمواصفات الفنية وتعليمات المهندس المشرف والثمن يشمل الطلاء من الجهتين مع خصم الفراغات", "unit": "م/ط", "qty": 141.0, "unit_price": 45.0, "total": 6345.0, "status": "جاري العمل"}, {"num": 8, "desc": "توريد وعمل دهان بلاستيكي خارجي محبب مقاوم للرطوبة باللون المطلوب لزوم الحوائط الخارجية ثلاثة أوجة مع عمل وجه تحضيري عازل للرطوبة والثمن يشمل تجهيز الأسطح بما في ذلك الصنفرة لكل وجه طبقاً للمواصفات الفنية وأصول الصنعة وتعليمات المهندس المشرف والعينة المعتمدة والمحاسبة وفق القياس الهندسي .", "unit": "م2", "qty": 2000.0, "unit_price": 19.0, "total": 38000.0, "status": "جاري العمل"}, {"num": 9, "desc": "توريد وعمل دهان بلاستيك باللون المطلوب من عينة معتمدة لزوم الحوائط والأسقف الداخلية وجهان والثمن يشمل تجهيز الأسطح وسحب المعجون اللازم لثلاثة أوجة مع الصنفرة طبقاً المواصفات الفنية وتعليمات المهندس المشرف.", "unit": "م2", "qty": 2480.7, "unit_price": 18.0, "total": 44652.6, "status": "جاري العمل"}, {"num": 10, "desc": "توريد وعمل دهان بلاستيك باللون المطلوب من عينة معتمدة لزوم الحوائط والأسقف الداخلية وجهان والثمن يشمل تجهيز الأسطح وسحب المعجون اللازم لثلاثة أوجة مع الصنفرة طبقاً المواصفات الفنية وتعليمات المهندس المشرف لزوم أعمال بيت النور بالاسقف", "unit": "م/ط", "qty": 616.0, "unit_price": 18.0, "total": 11088.0, "status": "جاري العمل"}, {"num": 11, "desc": "توريد وتركيب رخام سمك (3سم) لزوم اطارات وجلسات الابواب والنوافذ من عينة معتمدة مع شطف الزوايا والأركان تلصق بمونة إسمنتية مع ملي الفواصل بمادة لاصقة وذلك حسب المواصفات الفنية وتعليمات المهندس المشرف. رخام من نوع تندرغراي عرض 30سم", "unit": "م/ط", "qty": 332.0, "unit_price": 270.0, "total": 89640.0, "status": "تم الأنتهاء"}, {"num": 12, "desc": "توريد وتركيب رخام سمك (3سم) لزوم اطارات وجلسات الابواب والنوافذ من عينة معتمدة مع شطف الزوايا والأركان تلصق بمونة إسمنتية مع ملي الفواصل بمادة لاصقة وذلك حسب المواصفات الفنية وتعليمات المهندس المشرف. رخام من نوع تندرغراي عرض 50سم", "unit": "م/ط", "qty": 8.0, "unit_price": 380.0, "total": 3040.0, "status": "تم الأنتهاء"}, {"num": 13, "desc": "توريد وتركيب رخام لزوم براويز اطارات وجلسات الابواب والنوافذ من عينة معتمدة مع شطف الزوايا والأركان تلصق بمونة إسمنتية مع ملي الفواصل بمادة لاصقة وذلك حسب المواصفات الفنية وتعليمات المهندس المشرف. رخام من نوع تندرغراي", "unit": "م/ط", "qty": 148.0, "unit_price": 120.0, "total": 17760.0, "status": "تم الأنتهاء"}, {"num": 14, "desc": "سم من عينة معتمدة تلصق بمونة إسمنتية مع ملي الفواصل بمادة لاصقة وذلك حسب المواصفات الفنية وتعليمات المهندس المشرف. رخام من نوع تندرغراي", "unit": "م2", "qty": 37.25, "unit_price": 1150.0, "total": 42837.5, "status": "تم الأنتهاء"}, {"num": 15, "desc": "سم بعرض 50سم من عينة معتمدة تلصق بمونة إسمنتية مع ملي الفواصل بمادة لاصقة وذلك حسب المواصفات الفنية وتعليمات المهندس المشرف. رخام من نوع تندرغراي", "unit": "م2", "qty": 22.0, "unit_price": 1150.0, "total": 25300.0, "status": "تم الأنتهاء"}, {"num": 16, "desc": "سم من عينة معتمدة تلصق بمونة إسمنتية مع ملي الفواصل بمادة لاصقة وذلك حسب المواصفات الفنية وتعليمات المهندس المشرف.رخام من نوع تندرغراي", "unit": "م/ط", "qty": 7.0, "unit_price": 750.0, "total": 5250.0, "status": "تم الأنتهاء"}, {"num": 17, "desc": "توريد وتركيب رخام لزوم طبانات مع وجود فرزة مطر من عينة معتمدة تلصق بمونة إسمنتية مع ملي الفواصل بمادة لاصقة وذلك حسب المواصفات الفنية وتعليمات المهندس المشرف. رخام من نوع مصري عرض 30سم", "unit": "م/ط", "qty": 230.0, "unit_price": 100.0, "total": 23000.0, "status": "في أنتظار تعليمات بدء العمل"}, {"num": 18, "desc": "توريد وتركيب رخام لزوم مرايا مع وجود خلع في الخلف و فرزة مطر من عينة معتمدة تلصق بمونة إسمنتية مع ملي الفواصل بمادة لاصقة وذلك حسب المواصفات الفنية وتعليمات المهندس المشرف. رخام من نوع تندرا جراي", "unit": "م/ط", "qty": 230.0, "unit_price": 150.0, "total": 34500.0, "status": "في أنتظار تعليمات بدء العمل"}, {"num": 19, "desc": "توريد وتركيب بورسلين مانع الانزلاق فرزا اول من عينة معتمدة لزوم المطابخ والحمامات يلصق بمونة اسمنتية لا تقل عن 2.5 سم وفق المواصفات الفنية وتعليمات المهندس المشرف.", "unit": "م2", "qty": 1300.0, "unit_price": 325.0, "total": 422500.0, "status": "في أنتظار تعليمات بدء العمل"}, {"num": 20, "desc": "من اي لون من شرائح الالمونيوم المعزول وصندوق الحصيرة شاملاً البكرة والسير وجميع الملحقات وغطاء صندوق الحصيرة من ألواح معزولة من البوليسترين والخردوات من نوعية ممتازة الصنع ومعتمدة حسب المواصفات الفنية وتعليمات المهندس المشرف.", "unit": "م2", "qty": 140.0, "unit_price": 350.0, "total": 49000.0, "status": "في أنتظار تعليمات بدء العمل"}, {"num": 21, "desc": "من اللون الأسود والقطاعات مدعومة بالصلب من ضلفة أو ضلفتين شامل زجاج والعمل يشمل الحشو من ألواح معزولة من نفس المادة والخردوات من نــوعية ممتازة ومعتمدة حسب المواصفات الفنية وتعليمات المهندس المشرف.", "unit": "م2", "qty": 140.0, "unit_price": 1200.0, "total": 168000.0, "status": "في أنتظار تعليمات بدء العمل"}, {"num": 22, "desc": "فرق زجاج دبل جلاس فامي 6مم وشفاف 6مم", "unit": "م2", "qty": 140.0, "unit_price": 200.0, "total": 28000.0, "status": "في أنتظار تعليمات بدء العمل"}, {"num": 23, "desc": "توريد وتركيب درابزين زجاج 6مم حراري شامل الاكسسوارات والكوبيستة ذو جودة عالية وكل ما يلزم لنهو الاعمال طبقا لأصول الصناعه واوامر المهندس المشرف", "unit": "م/ط", "qty": 60.0, "unit_price": 850.0, "total": 51000.0, "status": "في أنتظار تعليمات بدء العمل"}];
+
+function fmt(n) {
+  return Math.round(n).toLocaleString('en-US');
+}
+
+const statusMap = {
+  "جاري العمل": { key: "progress", label: "جاري العمل" },
+  "تم الأنتهاء": { key: "done", label: "تم الانتهاء" },
+  "في أنتظار تعليمات بدء العمل": { key: "hold", label: "متوقف على تعليمات" }
+};
+
+let totals = { progress: 0, done: 0, hold: 0 };
+let counts = { progress: 0, done: 0, hold: 0 };
+let grandTotal = 0;
+
+const tbody = document.getElementById('items-body');
+
+items.forEach(it => {
+  const st = statusMap[it.status] || { key: 'progress', label: it.status };
+  totals[st.key] += it.total;
+  counts[st.key] += 1;
+  grandTotal += it.total;
+
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="num">${it.num}</td>
+    <td class="desc">${it.desc}</td>
+    <td class="unit-col">${it.unit}</td>
+    <td class="qty-col">${it.qty.toLocaleString('en-US')}</td>
+    <td class="price-col">${fmt(it.unit_price)}</td>
+    <td class="total-col">${fmt(it.total)}</td>
+    <td><span class="badge ${st.key}">${st.label}</span></td>
+  `;
+  tbody.appendChild(tr);
+});
+
+document.getElementById('grand-total').textContent = fmt(grandTotal);
+document.getElementById('footer-total').textContent = fmt(grandTotal);
+
+document.getElementById('v-progress').textContent = fmt(totals.progress);
+document.getElementById('v-done').textContent = fmt(totals.done);
+document.getElementById('v-hold').textContent = fmt(totals.hold);
+
+document.getElementById('c-progress').textContent = counts.progress + ' بند';
+document.getElementById('c-done').textContent = counts.done + ' بند';
+document.getElementById('c-hold').textContent = counts.hold + ' بند';
+
+function pct(v) { return grandTotal ? (v / grandTotal * 100) : 0; }
+
+document.getElementById('bar-progress').style.width = pct(totals.progress) + '%';
+document.getElementById('bar-done').style.width = pct(totals.done) + '%';
+document.getElementById('bar-hold').style.width = pct(totals.hold) + '%';
+
+document.getElementById('lbl-progress').textContent = `${fmt(totals.progress)} (${pct(totals.progress).toFixed(1)}%)`;
+document.getElementById('lbl-done').textContent = `${fmt(totals.done)} (${pct(totals.done).toFixed(1)}%)`;
+document.getElementById('lbl-hold').textContent = `${fmt(totals.hold)} (${pct(totals.hold).toFixed(1)}%)`;
+</script>
+</body>
+</html>
